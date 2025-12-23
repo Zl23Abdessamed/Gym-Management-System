@@ -1,0 +1,63 @@
+:root {
+
+  /* Project palette: orange primary with zinc/dark surfaces */
+  --sx-color-primary: #f97316 !important; /* Tailwind orange-500 */
+
+  --sx-color-on-primary: #000000 !important; /* text on orange buttons */
+
+  --sx-color-primary-container: #ffedd5 !important; /* light orange container */
+
+  --sx-color-on-primary-container: #7a2e0b !important; /* dark text on primary container */
+
+  --sx-color-secondary: #64748b !important; /* slate accent */
+
+  --sx-color-on-secondary: #ffffff !important;
+
+  --sx-color-secondary-container: #0f1724 !important; /* dark container for secondary */
+
+  --sx-color-on-secondary-container: #cbd5e1 !important; /* light text on secondary container */
+
+  --sx-color-tertiary: #ef4444 !important; /* red accent for alerts/important */
+
+  --sx-color-on-tertiary: #ffffff !important;
+
+  --sx-color-tertiary-container: #fee2e2 !important;
+  --sx-color-on-tertiary-container: #5f0a0a !important;
+
+  --sx-color-surface: #0b1220 !important; /* dark background surfaces (zinc-like) */
+
+  --sx-color-surface-dim: #0f1724 !important;
+
+  --sx-color-surface-bright: #111827 !important;
+
+  --sx-color-on-surface: #ffffff !important; /* text on dark surfaces */
+
+  --sx-color-surface-container: #0f1724 !important;
+
+  --sx-color-surface-container-low: #0b1220 !important;
+
+  --sx-color-surface-container-high: #111827 !important;
+
+  --sx-color-background: #071025 !important; /* overall app background */
+
+  --sx-color-on-background: #ffffff !important;
+
+  --sx-color-outline: #3f3f46 !important; /* borders and outlines */
+
+  --sx-color-outline-variant: #a1a1aa !important;
+
+  --sx-color-shadow: rgba(0,0,0,0.85) !important; /* Shadows */
+
+  --sx-color-surface-tint: #fb923c !important; /* orange-400 tint */
+
+  --sx-color-neutral: var(--sx-color-outline) !important; /* Neutral tones */
+
+  --sx-color-neutral-variant: var(--sx-color-outline-variant) !important;
+
+  --sx-internal-color-gray-ripple-background: rgba(255,255,255,0.03) !important; /* subtle ripple on dark */
+
+  --sx-internal-color-light-gray: #111827 !important;
+
+  --sx-internal-color-text: #ffffff !important; /* General text on dark theme */
+
+}

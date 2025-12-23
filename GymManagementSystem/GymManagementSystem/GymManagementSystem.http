@@ -1,0 +1,62 @@
+@GymManagementSystem_HostAddress = http://localhost:5041
+
+GET {{GymManagementSystem_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+POST {{GymManagementSystem_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "John Doe",
+  "email": "john@e.com",
+  "password": "StrongPass123!",
+  "phoneNumber": "1234567890",
+  "role": 0,            
+  "gymName": "FitLife Gym",
+  "gymAddress": "123 Fitness Street",
+  "gymEmail": "contact@fitlife.com",
+  "gymPhoneNumber": "555-123-4567"
+}
+
+###
+
+POST {{GymManagementSystem_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  //RegisterRequestDto
+}
+
+###
+
+POST {{GymManagementSystem_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "role": 0,            
+  "password": "StrongPass123!"
+
+}
+
+###
+
+POST {{GymManagementSystem_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  //RegisterRequestDto
+}
+
+###
+
+POST {{GymManagementSystem_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  //RegisterRequestDto
+}
+
+###

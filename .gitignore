@@ -1,0 +1,29 @@
+# Root-level ignores
+*.log
+*.db
+*.pdb
+*.suo
+*.user
+*.vs/
+.vscode/
+.env
+
+# Node modules
+**/node_modules/
+
+# Build output
+**/dist/
+**/build/
+
+# ASP.NET specific
+**/bin/
+**/obj/
+*.dll
+*.exe
+*.cache
+*.config
+*.csproj.user
+
+# Optional: OS-specific
+.DS_Store
+Thumbs.db
