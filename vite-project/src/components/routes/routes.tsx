@@ -1,3 +1,5 @@
+// src/components/routes/routes.tsx
+
 import { createRootRouteWithContext, createRoute, createRouter, redirect } from '@tanstack/react-router'
 import App from '../../App'
 import LandingPage from '../../pages/LandingPage'
@@ -24,6 +26,8 @@ import NonCheckedOutAttendances from '../../pages/Owner/NonCheckedOutAttendances
 import Payments from '../../pages/Owner/Payments'
 import MemberPayments from '../../pages/Members/MemberPayments'
 import MemberProducts from '../../pages/Members/MemberProducts'
+import { requireRole } from './rbac'
+import MainLayout from '../../pages/Main/MainLayout'
 
 const rootRoute = createRootRouteWithContext<RouterContext>()({
   component: App,
@@ -70,77 +74,89 @@ export const protectedRoute = createRoute({
   },
 });
 
+// ADD COMPONENT HERE
 export const mainRoute = createRoute({
   getParentRoute: () => protectedRoute,
   path: "/main",
+  component: MainLayout,
 })
 
-
-// owner routes
-export const coachesRoute = createRoute({
+// Owner Routes Parent
+export const ownerRoutes = createRoute({
   getParentRoute: () => mainRoute,
+  id: 'owner',
+  beforeLoad: requireRole(['Owner']),
+})
+
+export const coachesRoute = createRoute({
+  getParentRoute: () => ownerRoutes,
   path: "coaches",
   component: Coaches,
 })
 
 export const membersRoute = createRoute({
-  getParentRoute: () => mainRoute,
+  getParentRoute: () => ownerRoutes,
   path: "members",
   component: Members,
 })
 
 export const productsRoute = createRoute({
-  getParentRoute: () => mainRoute,
+  getParentRoute: () => ownerRoutes,
   path: "products",
   component: Products,
 })
 
 export const ownerStatsRoute = createRoute({
-  getParentRoute: () => mainRoute,
+  getParentRoute: () => ownerRoutes,
   path: "owner-stats",
   component: OwnerStats,
 })
 
 export const machinesRoute = createRoute({
-  getParentRoute: () => mainRoute,
+  getParentRoute: () => ownerRoutes,
   path: "machines",
   component: Machines,
 })
 
 export const attendancesRoute = createRoute({
-  getParentRoute: () => mainRoute,
+  getParentRoute: () => ownerRoutes,
   path: "attendances",
   component: Attendances,
 })
 
 export const nonCheckedOutAttendancesRoute = createRoute({
-  getParentRoute: () => mainRoute,
+  getParentRoute: () => ownerRoutes,
   path: "attendances/non-checked-out",
   component: NonCheckedOutAttendances,
 })
 
 export const paymentsRoute = createRoute({
-  getParentRoute: () => mainRoute,
+  getParentRoute: () => ownerRoutes,
   path: "payments",
   component: Payments,
 })
 
-// coaches routes
+// Coach Routes Parent
+export const coachRoutes = createRoute({
+  getParentRoute: () => mainRoute,
+  id: 'coach',
+  beforeLoad: requireRole(['Coach']),
+})
 
 export const coachProgramsRoute = createRoute({
-  getParentRoute: () => mainRoute,
+  getParentRoute: () => coachRoutes,
   path: "coach-program",
   component: CoachPrograms,
 })
 
 export const coachStatsRoute = createRoute({
-  getParentRoute: () => mainRoute,
+  getParentRoute: () => coachRoutes,
   path: "coach-stats",
   component: CoachStats,
 })
 
 export const coachProgramRoute = createRoute({
-  getParentRoute: () => mainRoute,
+  getParentRoute: () => coachRoutes,
   path: "coach-program/$programId",
   component: CoachProgram,
   parseParams: (params) => ({
@@ -148,23 +164,27 @@ export const coachProgramRoute = createRoute({
   }),
 })
 
-
-// members routes
+// Member Routes Parent
+export const memberRoutes = createRoute({
+  getParentRoute: () => mainRoute,
+  id: 'member',
+  beforeLoad: requireRole(['Member']),
+})
 
 export const memberProgramsRoute = createRoute({
-  getParentRoute: () => mainRoute,
+  getParentRoute: () => memberRoutes,
   path: "member-programs",
   component: MemberPrograms,
 })
 
 export const memberStatsRoute = createRoute({
-  getParentRoute: () => mainRoute,
+  getParentRoute: () => memberRoutes,
   path: "member-stats",
   component: MemberStats,
 })
 
 export const memberProgramRoute = createRoute({
-  getParentRoute: () => mainRoute,
+  getParentRoute: () => memberRoutes,
   path: "member-programs/$programId",
   component: MemberProgram,
   parseParams: (params) => ({
@@ -173,18 +193,18 @@ export const memberProgramRoute = createRoute({
 })
 
 export const memberProductsRoute = createRoute({
-  getParentRoute: () => mainRoute,
+  getParentRoute: () => memberRoutes,
   path: "member-products",
   component: MemberProducts,
 })
 
-
 export const memberPaymentsRoute = createRoute({
-  getParentRoute: () => mainRoute,
+  getParentRoute: () => memberRoutes,
   path: "member-payments",
   component: MemberPayments,
 })
 
+// Test route - accessible by all authenticated users
 export const testRoute = createRoute({
   getParentRoute: () => mainRoute,
   path: "test",
@@ -196,7 +216,31 @@ export const routeTree = rootRoute.addChildren([
   landingRoute,
   authRoute.addChildren([registerRoute, loginRoute]),
   protectedRoute.addChildren([
-    mainRoute.addChildren([coachesRoute, membersRoute, productsRoute, machinesRoute, ownerStatsRoute, coachStatsRoute, memberStatsRoute, coachProgramsRoute, coachProgramRoute, memberProgramsRoute, memberProgramRoute, memberProductsRoute, attendancesRoute, nonCheckedOutAttendancesRoute, paymentsRoute, memberPaymentsRoute, testRoute]),
+    mainRoute.addChildren([
+      ownerRoutes.addChildren([
+        coachesRoute,
+        membersRoute,
+        productsRoute,
+        machinesRoute,
+        ownerStatsRoute,
+        attendancesRoute,
+        nonCheckedOutAttendancesRoute,
+        paymentsRoute,
+      ]),
+      coachRoutes.addChildren([
+        coachProgramsRoute,
+        coachStatsRoute,
+        coachProgramRoute,
+      ]),
+      memberRoutes.addChildren([
+        memberProgramsRoute,
+        memberStatsRoute,
+        memberProgramRoute,
+        memberProductsRoute,
+        memberPaymentsRoute,
+      ]),
+      testRoute,
+    ]),
   ]),
 ]);
 
@@ -208,7 +252,7 @@ export const router = createRouter({
   },
 })
 
-interface RouterContext {
+export interface RouterContext {
   queryClient: QueryClient;
 }
 

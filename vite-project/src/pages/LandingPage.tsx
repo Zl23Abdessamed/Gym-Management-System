@@ -16,6 +16,7 @@ const LandingPage: React.FC = () => {
 
     const [activeSection, setActiveSection] = useState<string>('home');
 
+
     const scrollToSection = (sectionRef: React.RefObject<HTMLDivElement | null>) => {
         if (sectionRef.current) {
             sectionRef.current.scrollIntoView({

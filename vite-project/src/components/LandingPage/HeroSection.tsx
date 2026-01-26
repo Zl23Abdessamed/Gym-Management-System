@@ -12,12 +12,12 @@ interface Feature {
 
 interface HeroSectionProps {
     scrollToSection: (ref: React.RefObject<HTMLDivElement | null>) => void;
-    heroRef: React.RefObject<HTMLDivElement | null>;
+    heroRef: React.LegacyRef<HTMLDivElement>;
     ctaRef: React.RefObject<HTMLDivElement | null>;
 }
 
 const HeroSection: React.FC<HeroSectionProps> = ({ scrollToSection, heroRef, ctaRef }) => {
-    const [activeFeature, setActiveFeature] = useState<number>(0);
+    const [, setActiveFeature] = useState<number>(0);
     
     const features: Feature[] = [
         {

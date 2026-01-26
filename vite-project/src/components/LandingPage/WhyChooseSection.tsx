@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { FaBolt } from 'react-icons/fa';
 
 interface WhyChooseSectionProps {
-    whyChooseRef: React.RefObject<HTMLDivElement | null>;
+    whyChooseRef: React.LegacyRef<HTMLDivElement>;
 }
 
 const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ whyChooseRef }) => {

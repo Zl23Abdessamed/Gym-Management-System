@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaEnvelope, FaLock, FaArrowRight, FaCheckCircle} from 'react-icons/fa';
+import { FaEnvelope, FaLock, FaArrowRight, FaCheckCircle } from 'react-icons/fa';
 import type { LoginRequestDto } from '../../types/auth';
 import { authApi } from '../../utils/auth';
+import { useNavigate } from '@tanstack/react-router';
 
 
 
@@ -15,6 +16,7 @@ const Signin: React.FC = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [showSuccess, setShowSuccess] = useState(false);
     const [rememberMe, setRememberMe] = useState(false);
+    const navigate = useNavigate();
 
     const validate = (): boolean => {
         const newErrors: Partial<Record<keyof LoginRequestDto, string>> = {};
@@ -40,6 +42,9 @@ const Signin: React.FC = () => {
             const res = await authApi.login(formData);
             console.log('Login successful:', res);
             setShowSuccess(true);
+            setTimeout(() => {
+                navigate({ to: '/main' });
+            }, 3000);
         } catch (error) {
             console.error('Login failed:', error);
         }
@@ -193,7 +198,7 @@ const Signin: React.FC = () => {
                 <div className="mt-8 text-center">
                     <p className="text-zinc-400">
                         Don't have an account?{' '}
-                        <a href="#" className="text-orange-500 font-bold hover:text-orange-400 transition-colors">
+                        <a href="/auth/register" className="text-orange-500 font-bold hover:text-orange-400 transition-colors">
                             SIGN UP
                         </a>
                     </p>

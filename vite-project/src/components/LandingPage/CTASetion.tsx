@@ -1,11 +1,19 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from '@tanstack/react-router';
 
 interface CTASectionProps {
-    ctaRef: React.RefObject<HTMLDivElement | null>;
+    ctaRef: React.LegacyRef<HTMLDivElement>;
 }
 
 const CTASection: React.FC<CTASectionProps> = ({ ctaRef }) => {
+
+    const navigate = useNavigate();
+
+    const onNavigate = () => {
+        navigate({ to: '/auth/login' });
+    };
+
     return (
         <section ref={ctaRef} className="relative h-screen flex items-center justify-center overflow-hidden">
             <motion.div
@@ -29,6 +37,7 @@ const CTASection: React.FC<CTASectionProps> = ({ ctaRef }) => {
                 </motion.h2>
 
                 <motion.button
+                    onClick={onNavigate}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     whileHover={{ scale: 1.1 }}

@@ -4,6 +4,7 @@ import { FaUser, FaEnvelope, FaLock, FaPhone, FaDumbbell, FaMapMarkerAlt, FaArro
 import type { RegisterRequestDto } from '../../types/auth';
 import type { UserRole } from '../../types/types';
 import { authApi } from '../../utils/auth';
+import { useNavigate } from '@tanstack/react-router';
 
 
 const Signup: React.FC = () => {
@@ -21,6 +22,7 @@ const Signup: React.FC = () => {
     const [errors, setErrors] = useState<Partial<Record<keyof RegisterRequestDto, string>>>({});
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [showSuccess, setShowSuccess] = useState(false);
+    const navigate = useNavigate();
 
     const validateStep1 = (): boolean => {
         const newErrors: Partial<Record<keyof RegisterRequestDto, string>> = {};
@@ -79,6 +81,9 @@ const Signup: React.FC = () => {
             const res = await authApi.register(formData);
             console.log("Registration successful:", res);
             setShowSuccess(true);
+            setTimeout(() => {
+                navigate({ to: '/auth/login' });
+            }, 3000);
         } catch (error: any) {
             console.error('Registration failed:', error);
 
@@ -399,7 +404,7 @@ const Signup: React.FC = () => {
                 <div className="mt-8 text-center">
                     <p className="text-zinc-400">
                         Already have an account?{' '}
-                        <a href="#" className="text-orange-500 font-bold hover:text-orange-400 transition-colors">
+                        <a href="/auth/login" className="text-orange-500 font-bold hover:text-orange-400 transition-colors">
                             SIGN IN
                         </a>
                     </p>

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { FaUsers, FaChartLine, FaDumbbell, FaFire, FaCreditCard, FaCalendarAlt, FaArrowRight } from 'react-icons/fa';
 
 interface FeaturesSectionProps {
-    featuresRef: React.RefObject<HTMLDivElement | null>;
+    featuresRef: React.LegacyRef<HTMLDivElement>;
 }
 
 const FeaturesSection: React.FC<FeaturesSectionProps> = ({ featuresRef }) => {

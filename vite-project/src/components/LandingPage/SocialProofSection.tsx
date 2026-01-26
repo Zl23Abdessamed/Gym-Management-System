@@ -9,7 +9,7 @@ interface Testimonial {
 }
 
 interface SocialProofSectionProps {
-    testimonialsRef: React.RefObject<HTMLDivElement | null>;
+    testimonialsRef: React.LegacyRef<HTMLDivElement>;
 }
 
 const SocialProofSection: React.FC<SocialProofSectionProps> = ({ testimonialsRef }) => {
